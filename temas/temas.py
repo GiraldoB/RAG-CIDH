@@ -21,7 +21,6 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 from sklearn.feature_extraction.text import CountVectorizer, TfidfTransformer
-from sklearn.metrics import f1_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "clasificacion"))
 from comun import BASE_DIR, DIR_DATOS, SEMILLA  # noqa: E402
@@ -230,12 +229,8 @@ def tema_dominante(etiquetas, casos):
 
 
 # ── Validación externa ──
-def alineacion(membresia, Y):
-    """Para cada etiqueta externa (columna de Y, filas indexadas por caso_id), el tema que mejor la reproduce:
-    F1 de «el caso pertenece al tema» frente a «el caso tiene la etiqueta». Se compara con marcar todos los casos
-    como positivos (f1_base). Solo cuentan los casos de Y."""
-    casos = Y.index
-    filas = []
+def _matriz_pertenencia(membresia, casos):
+    """Casos × temas (0/1) para los casos dados, y la lista de temas."""
     temas = sorted(membresia["tema"].unique())
     P = np.zeros((len(casos), len(temas)), dtype=int)
     pos = {c: i for i, c in enumerate(casos)}
@@ -243,13 +238,45 @@ def alineacion(membresia, Y):
     for c, t in zip(membresia["caso_id"], membresia["tema"]):
         if c in pos:
             P[pos[c], col[t]] = 1
+    return P, temas
+
+
+def _f1_temas(y, P):
+    """F1 de cada tema (columna de P) frente a la etiqueta y, sin bucles."""
+    tp = y @ P
+    den = y.sum() + P.sum(0)
+    return np.where(den > 0, 2 * tp / np.maximum(den, 1), 0.0)
+
+
+def alineacion(membresia, Y):
+    """Para cada etiqueta externa (columna de Y, filas indexadas por caso_id), el tema que mejor la reproduce:
+    F1 de «el caso pertenece al tema» frente a «el caso tiene la etiqueta». Se compara con marcar todos los casos
+    como positivos (f1_base). Solo cuentan los casos de Y."""
+    P, temas = _matriz_pertenencia(membresia, Y.index)
+    filas = []
     for etiqueta in Y.columns:
         y = Y[etiqueta].to_numpy().astype(int)
-        f1s = [f1_score(y, P[:, j], zero_division=0) for j in range(len(temas))]
-        j = int(np.argmax(f1s)) if f1s else 0
+        f1s = _f1_temas(y, P)
+        j = int(np.argmax(f1s)) if len(temas) else 0
         p = y.mean()
         filas.append({"etiqueta": etiqueta, "positivos": int(y.sum()), "mejor_tema": temas[j] if temas else None,
-                      "f1": max(f1s) if f1s else 0.0, "f1_base": 2 * p / (1 + p)})
+                      "f1": float(f1s.max()) if len(temas) else 0.0, "f1_base": 2 * p / (1 + p)})
+    return pd.DataFrame(filas)
+
+
+def alineacion_nula(membresia, Y, n=1000, semilla=SEMILLA):
+    """Prueba de permutación para alineacion(): baraja qué caso tiene cada etiqueta y vuelve a tomar el mejor de los
+    temas. Así se mide cuánto F1 da elegir el mejor entre k temas sin ninguna relación real. Devuelve, por etiqueta,
+    el F1 observado, la media y el percentil 95 del nulo, y el valor p (con la corrección +1)."""
+    P, _ = _matriz_pertenencia(membresia, Y.index)
+    rng = np.random.default_rng(semilla)
+    filas = []
+    for etiqueta in Y.columns:
+        y = Y[etiqueta].to_numpy().astype(int)
+        obs = _f1_temas(y, P).max()
+        nulo = np.array([_f1_temas(rng.permutation(y), P).max() for _ in range(n)])
+        filas.append({"etiqueta": etiqueta, "f1": obs, "f1_nulo_media": nulo.mean(),
+                      "f1_nulo_p95": np.percentile(nulo, 95), "p_valor": (1 + (nulo >= obs).sum()) / (n + 1)})
     return pd.DataFrame(filas)
 
 

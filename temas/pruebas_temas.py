@@ -148,4 +148,15 @@ check(set(its[0][1]) == {"a", "b", its[0][2]}, "5 mejores (aquí 2) más la intr
 check(abs(fleiss_kappa([[3, 0], [0, 3], [3, 0]]) - 1) < 1e-9, "acuerdo total: kappa 1")
 check(fleiss_kappa([[2, 1], [1, 2], [2, 1], [1, 2]]) < 0, "acuerdo peor que el azar: kappa negativo")
 
+# Prueba de permutación de la alineación
+from temas import alineacion_nula  # noqa: E402
+
+casos_ = [f"c{i}" for i in range(40)]
+memb_ = pd.DataFrame({"caso_id": casos_, "tema": [0] * 20 + [1] * 20})
+Y_ = pd.DataFrame({"real": [1] * 20 + [0] * 20, "azar": [1, 0] * 20}, index=casos_)
+nul = alineacion_nula(memb_, Y_, n=200).set_index("etiqueta")
+check(nul.loc["real", "f1"] == 1 and nul.loc["real", "p_valor"] < 0.01, f"asociación real: p pequeño {nul}")
+check(nul.loc["azar", "p_valor"] > 0.2 and nul.loc["azar", "f1_nulo_media"] > 0.4,
+      "sin asociación: p grande, y el mejor de 2 temas ya da F1 alto por azar")
+
 print(f"OK: {N} comprobaciones")
