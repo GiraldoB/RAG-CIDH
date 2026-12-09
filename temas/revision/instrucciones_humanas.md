@@ -1,4 +1,4 @@
-# Evaluación humana de los temas (los 3 integrantes, unos 20 minutos cada uno)
+# Evaluación humana de los temas (los 2 integrantes, unos 20 minutos cada uno)
 
 Haga la parte 1 **antes** de la 2 y sin mirar `temas/nombres_temas.csv`, las fichas de `procesado/temas/fichas/` ni la clave
 `procesado/temas/intrusion_clave.csv`. Cada uno trabaja solo, sin comentar las respuestas.
@@ -19,7 +19,7 @@ Haga la parte 1 **antes** de la 2 y sin mirar `temas/nombres_temas.csv`, las fic
 
 ## 3. Avisar
 
-Cuando estén las 3 hojas de intrusión y las 3 de nombres, corra:
+Cuando estén las 2 hojas de intrusión y las 2 de nombres, corra:
 
 ```
 python temas/revision_humana.py puntuar
