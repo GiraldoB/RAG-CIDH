@@ -1,0 +1,21 @@
+tema,nombre,descripcion,tipo,fuente,mostrar
+0,Recursos judiciales y vías de impugnación,"Trámite y rechazo de apelaciones, casaciones, amparos y recursos extraordinarios en los procesos internos.",procesal,DeepSeek,True
+1,Propiedad comunal indígena,"Delimitación, titulación y protección de territorios indígenas y tribales, incluida la consulta previa.",sustantivo,DeepSeek,True
+2,Desaparición forzada de personas,Privación de libertad seguida de la negativa a informar el paradero y la búsqueda de los restos de la víctima.,sustantivo,DeepSeek,True
+3,Violencia contra la mujer,"Violencia sexual y de género contra mujeres y niñas, deber de prevención y estereotipos que obstaculizan la investigación.",sustantivo,DeepSeek,True
+4,"Derechos de niños, niñas y adolescentes","Medidas especiales de protección, separación familiar, internamiento y vulnerabilidad de la niñez.",sustantivo,DeepSeek,True
+5,Familiares de las víctimas,"Padres, hijos y hermanos de las víctimas, individualizados para reparaciones y por el sufrimiento causado.",sustantivo,DeepSeek,True
+6,Tortura y tratos crueles,"Actos de tortura física o psicológica y el deber estatal de prevenirlos, investigarlos y sancionarlos.",sustantivo,DeepSeek,True
+7,Jurisdicción penal militar,Competencia del fuero castrense para juzgar a militares y su exclusión cuando se vulneran derechos humanos.,procesal,DeepSeek,True
+8,Prisión preventiva,"Medidas cautelares privativas de libertad, peligro de fuga, plazos y límites a la detención antes de la sentencia.",sustantivo,DeepSeek,True
+9,Salud y atención médica,"Acceso a tratamientos, hospitalización y consentimiento del paciente, incluida la salud de personas privadas de libertad.",sustantivo,DeepSeek,True
+10,Libertad de pensamiento y expresión,"Protección de periodistas y medios, censura y responsabilidad ulterior por opiniones o información de interés público.",sustantivo,DeepSeek,True
+11,Uso de la fuerza policial,"Detenciones, disparos y muertes en operativos policiales, incluido el análisis de la escena y de los presuntos enfrentamientos.",sustantivo,DeepSeek,True
+12,Deber de investigar con debida diligencia,"Obligación estatal de investigar de oficio, sin depender de la iniciativa de las víctimas, y sancionar las violaciones.",procesal,DeepSeek,True
+13,Pensiones y derechos laborales,"Reclamos por nivelación de pensiones, pagos adeudados y derechos de trabajadores y jubilados.",sustantivo,DeepSeek,True
+14,Igualdad y no discriminación,"Trato discriminatorio por origen, género, discapacidad u orientación sexual y deber estatal de respetar la igualdad.",sustantivo,DeepSeek,True
+15,Conflicto armado y defensores de derechos humanos,"Agresiones de grupos paramilitares y de la fuerza pública contra defensores y poblaciones en el conflicto armado, incluido el desplazamiento.",sustantivo,"DeepSeek, nombre corregido en la revisión",True
+16,Independencia judicial y derechos políticos,"Destitución de jueces y magistrados junto con elecciones, candidaturas y derechos de participación política.",mixto,DeepSeek,True
+17,Garantía del plazo razonable,Duración total de los procesos y los cuatro criterios para determinar si la demora es razonable.,procesal,DeepSeek,True
+18,Citas de prueba y jurisprudencia,"Referencias a folios, tomos, testimonios y precedentes que aparecen en las notas de las sentencias.",formato,"DeepSeek, tipo corregido en la revisión",False
+19,Presunción de inocencia,"Carga de la prueba, motivación y legalidad en el proceso penal; el acusado no debe demostrar su inocencia.",sustantivo,DeepSeek,True
