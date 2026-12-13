@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG-CIDH · Jurisprudencia de la Corte IDH</title>
+<meta name="description" content="Preguntas sobre la jurisprudencia de la Corte IDH, con la sentencia y el párrafo a la vista.">
+<meta name="theme-color" content="#F7F4EC">
+<link rel="icon" href="web/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="web/fuentes/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/estilos.css">
+<script type="module" src="web/app.js"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-flecha" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4 12.5 8l-4 4"/></symbol>
+  <symbol id="i-filtro" viewBox="0 0 16 16"><path d="M2 4h12M4.5 8h7M7 12h2"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></symbol>
+  <symbol id="i-visto" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 16 16"><path d="M8 2 14.5 13.5h-13z"/><path d="M8 6.5v3M8 11.5v.01"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-arriba" viewBox="0 0 16 16"><path d="M8 13V3.5M4 7.5 8 3.5l4 4"/></symbol>
+</svg>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<p id="anuncio" class="solo-lectores" aria-live="polite"></p>
+
+<header class="cabecera">
+  <div class="envoltura cabecera__fila">
+    <a class="marca" href="./"><span class="marca__sello" aria-hidden="true">§</span>RAG-CIDH</a>
+    <nav aria-label="Información"><a href="#metodologia">Metodología</a><a href="#limites">Límites</a></nav>
+  </div>
+</header>
+
+<main id="principal" class="envoltura">
+  <div id="aviso-ejemplo" class="aviso aviso--petroleo aviso--ejemplo" role="note" hidden>
+    <div><p class="aviso__titulo">Ejemplo para revisar el diseño</p>
+    <p>La respuesta está escrita a mano, no la generó el modelo. Los párrafos citados son los reales del corpus.</p></div>
+  </div>
+
+  <section class="portada" aria-labelledby="titulo-portada">
+    <p class="etiqueta">Jurisprudencia interamericana</p>
+    <h1 id="titulo-portada">La jurisprudencia de la Corte IDH, con la cita a la vista</h1>
+    <p class="portada__bajada">Consulta en español. Lee la respuesta y contrástala con sus fuentes: cada afirmación lleva el párrafo de la sentencia que la respalda.</p>
+  </section>
+
+  <div class="consulta-cabeza">
+    <p class="etiqueta ruta">Consulta <span aria-hidden="true">/</span> <span id="ruta-estado">En curso</span></p>
+    <h1 id="titulo-consulta" class="consulta-cabeza__titulo"></h1>
+  </div>
+
+  <form id="formulario" class="formulario" novalidate>
+    <label for="pregunta" class="etiqueta formulario__etiqueta">Tu consulta</label>
+    <div class="buscador">
+      <textarea id="pregunta" name="pregunta" rows="1" required autocomplete="off"
+                placeholder="¿Qué ha dicho la Corte sobre el plazo razonable?"></textarea>
+      <button class="boton" id="consultar" type="submit"><span id="consultar-texto">Consultar</span>
+        <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-flecha"></use></svg></button>
+    </div>
+    <div class="formulario__opciones">
+      <button type="button" class="chip chip--boton" id="abrir-filtros" aria-expanded="false" aria-controls="panel-filtros">
+        <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-filtro"></use></svg>Filtros</button>
+      <div id="filtros-activos" class="formulario__chips" aria-label="Filtros activos"></div>
+    </div>
+  </form>
+
+  <div class="temas">
+    <p class="etiqueta">Explora por tema</p>
+    <div class="formulario__chips" id="temas"></div>
+  </div>
+
+  <div class="area">
+    <aside id="panel-filtros" class="panel-filtros" aria-labelledby="panel-filtros-titulo">
+      <div class="panel-filtros__cabeza">
+        <div><h2 id="panel-filtros-titulo">Filtros</h2>
+        <p class="panel-filtros__bajada">Delimita la consulta</p></div>
+        <button type="button" class="boton-icono" id="cerrar-filtros" aria-label="Cerrar filtros">
+          <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-cerrar"></use></svg></button>
+      </div>
+      <div class="campo"><label for="f-estado">Estado</label>
+        <select id="f-estado" name="estado" form="formulario"><option value="">Todos los Estados</option></select></div>
+      <fieldset class="campo"><legend>Años</legend>
+        <div class="campo__par">
+          <input id="f-anio-min" name="anio_min" form="formulario" type="number" inputmode="numeric" min="1987" max="2026" placeholder="Desde" aria-label="Desde el año">
+          <input id="f-anio-max" name="anio_max" form="formulario" type="number" inputmode="numeric" min="1987" max="2026" placeholder="Hasta" aria-label="Hasta el año">
+        </div>
+        <p id="error-anios" class="campo__error" role="alert"></p></fieldset>
+      <div class="campo"><label for="f-tipo">Tipo de sentencia</label>
+        <select id="f-tipo" name="tipo_sentencia" form="formulario"><option value="">Todos los tipos</option></select></div>
+      <div class="campo"><label for="f-articulo">Artículo de la Convención</label>
+        <input id="f-articulo" name="articulo" form="formulario" type="number" inputmode="numeric" min="1" max="82" placeholder="Todos los artículos"></div>
+      <div class="campo"><label for="f-tema">Tema (no supervisado)</label>
+        <select id="f-tema" name="tema" form="formulario"><option value="">Todos los temas</option></select></div>
+      <div class="campo"><label for="f-seccion">Sección de la sentencia</label>
+        <select id="f-seccion" name="seccion" form="formulario"><option value="">Todas las secciones</option></select></div>
+      <div class="panel-filtros__acciones">
+        <button class="boton" type="submit" form="formulario">Aplicar</button>
+        <button class="enlace" type="button" id="limpiar">Limpiar</button>
+      </div>
+    </aside>
+
+    <section id="resultado" class="resultado" hidden></section>
+  </div>
+
+  <section class="informacion" aria-label="Metodología y límites">
+    <div id="metodologia">
+      <h2>Metodología</h2>
+      <p>Los temas del menú salen de un modelo no supervisado (NMF sobre los hechos y el fondo de las sentencias): elige uno para ver sus casos o para buscar solo dentro de él. La pregunta se busca en los párrafos de las sentencias de la Corte IDH con una búsqueda híbrida, por palabras clave y por significado. Un modelo de lenguaje que corre en un servidor local redacta la respuesta solo con los fragmentos recuperados y marca de qué párrafo sale cada afirmación. El código comprueba cada cita: si el párrafo no estaba entre los fragmentos, la cita se quita y se avisa.</p>
+    </div>
+    <div id="limites">
+      <h2>Límites</h2>
+      <ul>
+        <li>Es una herramienta académica, no asesoría jurídica.</li>
+        <li>El modelo puede resumir mal un párrafo: lee siempre el párrafo citado y, si vas a usarlo, la sentencia completa.</li>
+        <li>Muchos párrafos resumen lo que alegaron las partes; eso no es un pronunciamiento de la Corte.</li>
+        <li>Los votos individuales no están en el índice.</li>
+        <li>Que no haya resultados no significa que la Corte no se haya pronunciado sobre el tema.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">Herramienta académica, no es asesoría jurídica. Verifica cada cita en la sentencia original de la Corte IDH.</div>
+</footer>
+</body>
+</html>

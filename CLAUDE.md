@@ -7,6 +7,8 @@ Este repositorio solo lleva lo que pide la profesora para cada entrega.
 - **Entrega 1** (`main`, etiqueta `entrega-1`): recuperación. Todo en `proyecto_corregido.ipynb`.
 - **Entrega 2** (`entrega-2`, rama de trabajo actual): clasificación. Tarea 1 (artículos violados) y Tarea 2
   (sección de cada chunk, 7 clases) con sus notebooks ejecutados; el artículo está en `articulo/Articulo_entrega2.docx`.
+- **Entrega final** (`entrega-final`): Tarea 3, temas sin etiquetas (`temas/`, `t3_temas.ipynb`, NMF con 20 temas), y el
+  modelo final: el RAG en `sistema/` y `modelo_final.ipynb`. Reparto entre los dos integrantes en `REPARTO_ENTREGA_FINAL.md`.
 
 Antes de tocar nada, lea este archivo y, si la tarea es de la Entrega 2, `clasificacion/README.md` (el contrato común:
 conjuntos, particiones y métricas).
@@ -21,6 +23,9 @@ conjuntos, particiones y métricas).
 | `t1_articulos.ipynb`, `t2_secciones.ipynb` | Notebooks de las Tareas 1 y 2 |
 | `articulo/` | Artículos de la Entrega 1 (`Articulo.pdf`, `Articulo_actualizado.*`) y de la Entrega 2 (`Articulo_entrega2.docx`) |
 | `evaluacion/` | Conjuntos B (`consultas_propias`, juicios de LLM) y C (`*_cuadernillos`, juicios de la Corte), extractor de cuadernillos e instrucciones de DeepSeek de la Tarea 2 (`revision/`) |
+| `temas/` | Tarea 3: comparación de modelos de temas, modelo final NMF, `explorar.py` (temas y casos por tema), validación y revisión humana |
+| `sistema/` | Modelo final (RAG): `recuperador.py` (buscar() del notebook por celdas + filtro `tema`), `contexto.py`, `generador.py` (Ollama), `citas.py`, `responder.py`, `api.py` + `web/` (página), `evaluacion/` (preguntas, juez, métricas) |
+| `DATOS.md`, `inventario_datos.py`, `datos_inventario.csv` | Qué datos hay, qué los genera y sus SHA-256 |
 | `casos/`, `corpus/`, `procesado/`, `cuadernillos/` | Datos pesados. **No están en git**; van por Drive |
 
 Artefactos principales (en `procesado/`):
@@ -40,7 +45,12 @@ export CORTEIDH_BASE=/ruta/al/proyecto          # PowerShell: $env:CORTEIDH_BASE
 python pruebas_notebook.py proyecto_corregido.ipynb    # pruebas de la Entrega 1 (segundos)
 python clasificacion/pruebas_comun.py                  # pruebas de la Entrega 2
 python evaluacion/extraer_cuadernillos.py cuadernillos procesado/corpus_limpio.parquet   # solo si hay cuadernillos nuevos
+python temas/pruebas_temas.py && python sistema/pruebas_rag.py && node sistema/web/pruebas_web.mjs   # entrega final
+python -m uvicorn sistema.api:app --port 8000      # página del RAG; necesita Ollama con qwen2.5:14b
 ```
+
+RAG con 12 GB de GPU: `CUDA_VISIBLE_DEVICES=-1` (e5 en la CPU, el LLM en la GPU). El juez de la evaluación es
+`gemma2:9b` (`RAG_JUEZ_MODELO`): nunca el generador ni DeepSeek, que redactó las preguntas.
 
 El notebook completo tarda unos 100 minutos con GPU (52 son las ablaciones). **No lo ejecute** salvo que la
 tarea lo pida de forma explícita. Si necesita una cifra, está en `CAMBIOS.md`.
