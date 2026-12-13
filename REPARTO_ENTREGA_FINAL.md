@@ -26,8 +26,8 @@ quiere recibir los datos.
 | Entrega 2: Tarea 1 (artículos violados) y Tarea 2 (sección del fragmento) | Hechas | `t1_articulos.ipynb`, `t2_secciones.ipynb`, `articulo/Articulo_entrega2.docx` |
 | Tarea 3: temas no supervisados | **Hecha**, falta la evaluación humana | `temas/`, `t3_temas.ipynb` |
 | Explorar casos por tema sin escribir consulta | Hecho (`listar_temas()`, `casos_por_tema()`) | `temas/explorar.py` |
-| RAG completo: buscador fuera del notebook, generación con citas, evaluación | **Falta** | Lo hace Byron (sección 3) |
-| Datos y scripts: `DATOS.md`, README al día, orden de ejecución | **Falta** | Lo haces tú (sección 4.2) |
+| RAG completo: buscador fuera del notebook, generación con citas, filtros por sección y tema, página web, evaluación | **Hecho** (13-dic); falta validar el juez con personas (4.4) | `sistema/`, `modelo_final.ipynb` |
+| Datos y scripts: `DATOS.md`, README al día, orden de ejecución | **Hecho** por Byron (13-dic): revísalo | `DATOS.md`, `README.md`, `datos_inventario.csv` |
 | Artículo de 10 hojas en la plantilla | **Falta** | Lo haces tú, con las cifras del RAG que te pasa Byron (sección 4.3) |
 
 ### Resultados de la Tarea 3, en una mirada
@@ -161,10 +161,17 @@ Elige 2 para el artículo; la tercera puede ir como tabla.
 
 **Hecho cuando:** cabe en 10 hojas de la plantilla, cada cifra tiene su fuente y Byron leyó tus secciones y tú las suyas.
 
-### 4.4 Revisión de respuestas del RAG (unos 30 min, viernes o sábado)
+### 4.4 Revisión de respuestas del RAG (unos 30 min)
 
-Byron te pasará una hoja con respuestas del sistema y sus citas. Revisas si cada cita dice lo que la respuesta afirma.
-Sirve para validar al juez LLM: un juicio de LLM que no se compara con personas no vale en el artículo.
+La hoja es `sistema/evaluacion/revision/citas_desarrollo_qwen.csv`: 40 citas reales del sistema. En cada fila lee la
+`oracion` y el `parrafo` citado y escribe en `respalda`:
+- `si`: el párrafo dice lo que afirma la oración;
+- `parcial`: dice una parte, o lo dice con matices que la oración pierde;
+- `no`: no lo dice, o lo dijo una de las partes (Estado, Comisión, representantes) y la oración se lo atribuye a la Corte.
+
+No mires `procesado/rag/clave_citas_*.csv` (lo que dijo el juez) antes de terminar. Después:
+`python sistema/evaluacion/hoja_humana.py comparar desarrollo_qwen` da el acuerdo y el kappa con el juez. Sirve para
+validar al juez LLM: un juicio de LLM que no se compara con personas no vale en el artículo.
 
 ## 5. Calendario
 
