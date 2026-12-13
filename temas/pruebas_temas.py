@@ -138,7 +138,7 @@ m_, lo, hi = ic_bootstrap(np.array([0.1, 0.2, 0.3]))
 check(abs(m_ - 0.2) < 1e-9 and lo <= m_ <= hi, "intervalo bootstrap alrededor de la media")
 
 # Prueba de intrusión (revision_humana.py)
-from revision_humana import fleiss_kappa, items_intrusion  # noqa: E402
+from revision_humana import fleiss_kappa, items_intrusion, sin_tildes  # noqa: E402
 
 comp = np.array([[5, 4, 3, 0.1, 0.1, 0.1], [0.1, 0.1, 0.1, 5, 4, 3]])
 voc = np.array(["a", "b", "c", "d", "e", "f"])
@@ -147,6 +147,7 @@ check(its[0][2] in {"d", "e", "f"} and its[1][2] in {"a", "b", "c"}, f"la intrus
 check(set(its[0][1]) == {"a", "b", its[0][2]}, "5 mejores (aquí 2) más la intrusa")
 check(abs(fleiss_kappa([[3, 0], [0, 3], [3, 0]]) - 1) < 1e-9, "acuerdo total: kappa 1")
 check(fleiss_kappa([[2, 1], [1, 2], [2, 1], [1, 2]]) < 0, "acuerdo peor que el azar: kappa negativo")
+check(sin_tildes(" Búsqueda ") == sin_tildes("busqueda") == "busqueda", "la intrusa se compara sin tildes ni mayúsculas")
 
 # Prueba de permutación de la alineación
 from temas import alineacion_nula  # noqa: E402

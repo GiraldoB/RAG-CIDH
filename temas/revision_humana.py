@@ -12,6 +12,7 @@ Cada integrante copia las hojas con sus iniciales (intrusion_ABC.csv, nombres_AB
 sin mirar la clave. DeepSeek llena intrusion_deepseek.csv aparte: se informa por separado y se compara con los humanos.
 """
 import sys
+import unicodedata
 from pathlib import Path
 
 import joblib
@@ -37,6 +38,11 @@ def items_intrusion(componentes, vocab, n_top=5, semilla=SEMILLA):
         palabras = [vocab[j] for j in orden[t, :n_top]] + [intrusa]
         items.append((t, list(rng.permutation(palabras)), intrusa))
     return items
+
+
+def sin_tildes(texto):
+    """Minúsculas y sin tildes: «busqueda» cuenta igual que «búsqueda» al puntuar."""
+    return "".join(c for c in unicodedata.normalize("NFD", str(texto).strip().lower()) if unicodedata.category(c) != "Mn")
 
 
 def fleiss_kappa(conteos):
@@ -77,15 +83,15 @@ def puntuar():
     assert humanos, "no hay hojas llenas (intrusion_<iniciales>.csv)"
     r = clave.copy()
     for k, h in hojas.items():
-        r[k] = h.set_index("item")["intrusa"].str.strip().str.lower().reindex(r["item"]).to_numpy() == r["intrusa"]
-    r["precision_humanos"] = r[humanos].mean(1)
+        r[k] = h.set_index("item")["intrusa"].map(sin_tildes).reindex(r["item"]).to_numpy() == r["intrusa"].map(sin_tildes)
+    r["precision_humanos"] = r[humanos].mean(axis=1)
     # Kappa de Fleiss sobre la palabra elegida (posición en la lista), entre humanos
     pos = {}
     hoja = pd.read_csv(DIR_REV / "intrusion_hoja.csv", encoding="utf-8").set_index("item")
     for k in humanos:
-        el = hojas[k].set_index("item")["intrusa"].str.strip().str.lower()
-        pos[k] = [hoja.loc[i, "palabras"].split(", ").index(el[i]) if el[i] in hoja.loc[i, "palabras"].split(", ")
-                  else 6 for i in r["item"]]
+        el = hojas[k].set_index("item")["intrusa"].map(sin_tildes)
+        lista = {i: [sin_tildes(w) for w in hoja.loc[i, "palabras"].split(", ")] for i in r["item"]}
+        pos[k] = [lista[i].index(el[i]) if el[i] in lista[i] else 6 for i in r["item"]]
     conteos = np.zeros((len(r), 7))
     for k in humanos:
         conteos[np.arange(len(r)), pos[k]] += 1
@@ -101,10 +107,10 @@ def puntuar():
                for p in sorted(DIR_REV.glob("nombres_*.csv")) if p.stem != "nombres_hoja"]
     if nombres:
         n = pd.concat(nombres, axis=1)
-        n["media"] = n.mean(1)
+        n["media"] = n.mean(axis=1)
         guardar_tabla(n.round(3), "t3_nombres")
         print(f"Nombres: calificación media {n['media'].mean():.2f} de 2; adecuados por mayoría "
-              f"{(n.drop(columns='media').ge(2).mean(1) > 0.5).sum()} de {len(n)}")
+              f"{(n.drop(columns='media').ge(2).mean(axis=1) > 0.5).sum()} de {len(n)}")
 
 
 if __name__ == "__main__":
