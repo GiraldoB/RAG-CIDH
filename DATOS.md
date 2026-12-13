@@ -29,7 +29,7 @@ Orden de ejecución de punta a punta. Cada paso lee lo que dejó el anterior.
 | 7 | `python temas/ajustar_final.py` | `procesado/temas/modelo_nmf.joblib`, `fragmentos_temas.parquet`, `casos_temas.parquet`, `fichas/` | <1 min |
 | 8 | `python temas/evaluar_filtro.py`, `python temas/validar_robustez.py`, `t3_temas.ipynb` (Tarea 3, no supervisado) | tablas `t3_*.csv`, figuras `t3_*.png` | unos minutos (CPU) |
 | 9 | `python -m sistema.secciones` | `procesado/rag/secciones_chunks.parquet` (sección de cada fragmento para el filtro del RAG) | — |
-| 10 | `python sistema/evaluacion/ejecutar_evaluacion.py --particion desarrollo` | `procesado/rag/registro_<corrida>.jsonl`, `juicios_<corrida>.jsonl`, `metricas_<corrida>.json` | ver abajo |
+| 10 | `python sistema/evaluacion/ejecutar_evaluacion.py --particion desarrollo` | `procesado/rag/registro_<corrida>.jsonl`, `juicios_<corrida>.jsonl`, `metricas_<corrida>.json` | ~12 s por respuesta con `qwen2.5:14b` en una RTX 4070, más el juez |
 | 11 | `modelo_final.ipynb` (modelo final) | figuras `mf_*.png`; lee todo lo anterior | — |
 
 Para el paso 9 hacen falta las respuestas ya guardadas de DeepSeek en `procesado/rag/secciones_otras/`: vienen en la
