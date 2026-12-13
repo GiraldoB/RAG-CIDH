@@ -212,6 +212,9 @@ check([fr.chunk_id for fr in construir_contexto(cand, par, corp, k=2, diversific
 sin_tipo = construir_contexto(cand.assign(tipo_sentencia=float("nan"), seccion_rag=float("nan")), par, corp)[0]
 check(sin_tipo.tipo_sentencia is None and sin_tipo.seccion_rag == "" and "nan" not in formatear_fragmento(sin_tipo),
       "tipo de sentencia y sección vacíos (NaN) no llegan al prompt como «nan»")
+sin_titulo = construir_contexto(cand.assign(titulo=float("nan")), par, corp)
+check(sin_titulo[0].titulo == "" and citas.menciones_sin_respaldo("Ver el caso Kimel.", sin_titulo) is not None,
+      "un documento sin título (NaN) no rompe la revisión de menciones")
 
 # ── 11. Generador (G2) ──
 import requests

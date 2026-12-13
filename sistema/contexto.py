@@ -50,7 +50,7 @@ def expandir(chunk, parrafos):
 
 def fragmento(chunk, parrafos, fechas, f=0):
     """Fragmento de un chunk (fila de chunks.parquet). fechas: doc_id -> fecha de corpus_limpio.parquet."""
-    return Fragmento(f, chunk["doc_id"], chunk["chunk_id"], chunk["titulo"], fechas.get(chunk["doc_id"]),
+    return Fragmento(f, chunk["doc_id"], chunk["chunk_id"], _txt(chunk["titulo"]) or "", fechas.get(chunk["doc_id"]),
                      _num(chunk["anio"]), _txt(chunk["tipo_sentencia"]), chunk["seccion"], chunk["parte"],
                      expandir(chunk, parrafos), _txt(chunk.get("seccion_rag")) or "")
 
