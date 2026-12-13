@@ -1,10 +1,47 @@
 # Entrega final: reparto entre dos y lo que te toca
 
-Actualizado el 09-12-2026. Ahora somos dos: este documento reparte de nuevo el trabajo y trae lo que necesitas para
-seguir sin preguntar. Léelo en 10 minutos antes de empezar.
+Actualizado el 13-12-2026. Ahora somos dos: este documento reparte de nuevo el trabajo y trae lo que necesitas para
+seguir sin preguntar.
 
-**Tu siguiente acción (20 minutos):** la evaluación humana de los temas, la sección 4.1. Hazla antes de mirar los
-resultados de los temas.
+## 0. Johan: lo único que falta es el artículo (entrega HOY, 13-12, a medianoche)
+
+Todo lo demás está hecho y en `entrega-final`. Haz `git pull` y escribe el artículo con la sección 4.3 y estas cifras.
+
+- **Plantilla:** la profesora no dio ninguna. Usa una de revista estándar a dos columnas (por ejemplo, la de IEEE en
+  Word) y respeta el máximo de 10 hojas.
+- **Datos:** se pueden enviar de cualquier manera. Byron sube a Drive el .zip de `procesado/` y `cuadernillos/` y te
+  pasa el enlace para ponerlo en el artículo.
+
+### Cifras del modelo final para el artículo
+
+Partición de **prueba**: 80 preguntas redactadas por DeepSeek, corridas una sola vez, juez `gemma2:9b`, generador
+`qwen2.5:14b`. Fuente: `procesado/rag/metricas_prueba_qwen.json` y `modelo_final.ipynb` §4–5.
+
+| Métrica | Prueba (80) | Desarrollo (40) |
+|---|---|---|
+| Fidelidad (oraciones respaldadas) | 0,70 [0,64; 0,76] | 0,76 [0,69; 0,84] |
+| Exactitud de citas (el párrafo citado respalda) | 0,51 [0,42; 0,59] | 0,52 [0,39; 0,66] |
+| Citas inválidas en la respuesta final | 0 | 0 |
+| Citas inválidas en el primer intento | 0 de 215 | 1 de 152 |
+| Pertinencia: exhaustividad / precisión | 0,47 / 0,84 | 0,54 / 0,92 |
+| Segundos por respuesta (RTX 4070, e5 en CPU) | 10 | 12 |
+
+- **Por tipo (prueba, exactitud de citas):** lo más débil son las preguntas generales (0,31) y las de un caso
+  concreto (0,35); doctrinales de C 0,51 y de B 0,58.
+- **Abstención:** de las 13 preguntas sin respuesta en el corpus, 10 declinan o corrigen la premisa falsa y 3
+  responden como si hubiera respuesta (R104, R108, R109). Esta cifra sale de leer las respuestas, no del juez.
+- **El juez no es confiable para todo.** Frente a una revisión independiente de 40 citas: acuerdo binario 0,72
+  (kappa 0,38), acuerdo exacto 0,45 (kappa 0,19). Es más duro que la revisión, así que la exactitud de citas
+  probablemente está subestimada. Marca 0 atribuciones erróneas y 0 abstenciones: esas dos cifras suyas no se usan.
+  Fuente: `procesado/rag/validacion_juez_desarrollo_qwen.json`.
+- **Dilo así en el artículo:** la revisión de las 40 citas la hizo **Claude (otro LLM), no una persona**. Es una
+  segunda opinión de otra familia de modelos; la validación humana del juez queda como trabajo futuro.
+- **Juicios incompletos:** 23 de 360 oraciones sin juicio (cuentan como no respaldadas): la fidelidad es una cota
+  inferior.
+- **Compuerta de evidencia:** el coseno máximo no separa preguntas con y sin respuesta (0,83–0,90 frente a
+  0,84–0,88), por eso está apagada.
+
+**Evaluación humana de los temas (intrusión y nombres):** la cifra la pone Byron aquí cuando termine su hoja.
 
 ---
 
@@ -15,8 +52,7 @@ resultados de los temas.
 > - Entrega de datos y scripts generados para el proyecto.
 > - Entrega de artículo en plantilla de revista, máximo 10 hojas.
 
-**Fecha supuesta:** lunes 14-12-2026. Hay que confirmarla con la profesora, junto con la plantilla del artículo y cómo
-quiere recibir los datos.
+**Fecha:** 13-12-2026 a medianoche (confirmada). No hay plantilla dada; los datos se pueden enviar de cualquier manera.
 
 ## 2. Dónde estamos
 
@@ -26,7 +62,7 @@ quiere recibir los datos.
 | Entrega 2: Tarea 1 (artículos violados) y Tarea 2 (sección del fragmento) | Hechas | `t1_articulos.ipynb`, `t2_secciones.ipynb`, `articulo/Articulo_entrega2.docx` |
 | Tarea 3: temas no supervisados | **Hecha**, falta la evaluación humana | `temas/`, `t3_temas.ipynb` |
 | Explorar casos por tema sin escribir consulta | Hecho (`listar_temas()`, `casos_por_tema()`) | `temas/explorar.py` |
-| RAG completo: buscador fuera del notebook, generación con citas, filtros por sección y tema, página web, evaluación | **Hecho** (13-dic); falta validar el juez con personas (4.4) | `sistema/`, `modelo_final.ipynb` |
+| RAG completo: buscador fuera del notebook, generación con citas, filtros por sección y tema, página web, evaluación | **Hecho** (13-dic), evaluado en prueba; el juez se comparó con una revisión de Claude (no humana) | `sistema/`, `modelo_final.ipynb` |
 | Datos y scripts: `DATOS.md`, README al día, orden de ejecución | **Hecho** por Byron (13-dic): revísalo | `DATOS.md`, `README.md`, `datos_inventario.csv` |
 | Artículo de 10 hojas en la plantilla | **Falta** | Lo haces tú, con las cifras del RAG que te pasa Byron (sección 4.3) |
 
@@ -162,6 +198,9 @@ Elige 2 para el artículo; la tercera puede ir como tabla.
 **Hecho cuando:** cabe en 10 hojas de la plantilla, cada cifra tiene su fuente y Byron leyó tus secciones y tú las suyas.
 
 ### 4.4 Revisión de respuestas del RAG (unos 30 min)
+
+**Hecha el 13-12 por Claude, a pedido del equipo** (no es una revisión humana; ver la sección 0). Lo de abajo queda
+como instrucción por si alguien la repite a mano.
 
 La hoja es `sistema/evaluacion/revision/citas_desarrollo_qwen.csv`: 40 citas reales del sistema. En cada fila lee la
 `oracion` y el `parrafo` citado y escribe en `respalda`:
