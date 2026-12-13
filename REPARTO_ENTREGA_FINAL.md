@@ -41,7 +41,21 @@ Partición de **prueba**: 80 preguntas redactadas por DeepSeek, corridas una sol
 - **Compuerta de evidencia:** el coseno máximo no separa preguntas con y sin respuesta (0,83–0,90 frente a
   0,84–0,88), por eso está apagada.
 
-**Evaluación humana de los temas (intrusión y nombres):** la cifra la pone Byron aquí cuando termine su hoja.
+**Evaluación humana de los temas (intrusión y nombres).** Fuente: `t3_intrusion.csv`, `t3_intrusion_por_tema.csv`
+y `t3_nombres.csv` (en `procesado/clasificacion/resultados/`); el notebook `t3_temas.ipynb`, sección 7, las muestra.
+
+| Prueba | Resultado |
+|---|---|
+| Intrusión, 2 integrantes | encuentran la intrusa en el 90 % de los ítems (Johan 20 de 20, Byron 16 de 20); kappa de Fleiss 0,75 |
+| Nombres, abogado experto | media 1,20 de 2: 6 adecuados, 12 parciales, 2 no describen el tema (15 y 18) |
+| Nombres, Johan | media 1,85 de 2; coincide con el abogado en 6 de 20 |
+
+- **Quién calificó los nombres:** la hoja `nombres_abogado.csv` la llenó un abogado que trabaja con el sistema
+  interamericano, en lugar de Byron. Es la opinión experta y la que más pesa. Dilo así en el artículo.
+- **La hoja de intrusión de Byron** la hizo él; él mismo advierte que es la menos fiable.
+- **DeepSeek** acertó 20 de 20 en la intrusión, pero la clave estaba en una carpeta que podía leer: **no la cites**.
+- **Lectura:** para un lector, los temas son coherentes. Los nombres de DeepSeek orientan, pero el experto los ve casi
+  siempre aproximados. El tema 18 («Citas de prueba y jurisprudencia») no es jurídico: va como limitación.
 
 ---
 
@@ -82,7 +96,8 @@ Partición de **prueba**: 80 preguntas redactadas por DeepSeek, corridas una sol
 - **Filtro por tema en el buscador:** si el modelo adivina el tema, la búsqueda empeora un poco. Si el usuario lo elige
   bien, el nDCG@10 del conjunto C pasa de 0,12 a 0,22. **Decisión:** el tema es un filtro que elige el usuario, nunca
   automático.
-- **Nombres de los temas:** los propuso un LLM (DeepSeek) y los revisó Claude. Están en `temas/nombres_temas.csv`.
+- **Nombres de los temas:** los propuso un LLM (DeepSeek) y los revisó Claude. Están en `temas/nombres_temas.csv`. Un abogado experto
+  los calificó: 6 de 20 adecuados, 12 parciales y 2 que no describen el tema (sección 0).
 
 Todas esas cifras salen de tablas guardadas en `procesado/clasificacion/resultados/t3_*.csv`. El notebook
 `t3_temas.ipynb` las muestra con su lectura, incluida la sección 6, «Revisión crítica», con las limitaciones.
@@ -118,6 +133,8 @@ El artículo y los datos se pueden hacer desde cualquier computador, con el repo
    lo lee solo.
 
 ### 4.1 Evaluación humana de los temas (20 min, hoy)
+
+**Hecha el 13-12.** Las cifras están en la sección 0.
 
 Las instrucciones están en `temas/revision/instrucciones_humanas.md`. En resumen:
 
