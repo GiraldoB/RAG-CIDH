@@ -1,7 +1,7 @@
 # RAG-CIDH: guía para sesiones de trabajo
 
 ## Qué es
-Proyecto de PLN (3 estudiantes) sobre las sentencias de la Corte Interamericana de Derechos Humanos.
+Proyecto de PLN (2 estudiantes; eran 3 hasta la Entrega 2) sobre las sentencias de la Corte Interamericana de Derechos Humanos.
 Este repositorio solo lleva lo que pide la profesora para cada entrega.
 
 - **Entrega 1** (`main`, etiqueta `entrega-1`): recuperación. Todo en `proyecto_corregido.ipynb`.

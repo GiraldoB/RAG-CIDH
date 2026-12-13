@@ -5,7 +5,7 @@ Proyecto del curso Procesamiento de Lenguaje Natural (Universidad Nacional de Co
 - **Entrega 2:** clasificación de textos sobre el mismo corpus (aprendizaje supervisado).
 - **Entrega final:** temas de las sentencias sin etiquetas (aprendizaje no supervisado) y el modelo final: un RAG que responde con citas por párrafo y que usa los temas y las secciones como filtros.
 
-**Integrantes:** Byron Daniel Giraldo Castro, Johan Fernando Sánchez Grajales y Javier Esteban González Vivas. **Profesora:** Elizabeth León Guzmán.
+**Integrantes:** Byron Daniel Giraldo Castro y Johan Fernando Sánchez Grajales. **Profesora:** Elizabeth León Guzmán.
 
 ## Entrega 1: recuperación
 
