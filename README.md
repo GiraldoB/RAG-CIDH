@@ -49,18 +49,22 @@ La función `buscar()` combina los métodos (léxico, denso e híbrido con RRF),
 Hay dos tareas, con etiquetas que salen del pipeline de la Entrega 1. Todas usan los mismos conjuntos, particiones y métricas, definidos en [`clasificacion/README.md`](clasificacion/README.md).
 
 1. **Artículos violados desde los hechos** (multietiqueta, `t1_articulos.ipynb`). La entrada es la sección Hechos de 305 sentencias de fondo; las etiquetas son 15 artículos de la Convención Americana. El modelo final (TF-IDF con regresión logística, un umbral por artículo) alcanza un F1 macro de 0,62, frente a 0,18 de la línea base.
-2. **Sección de cada fragmento** (multiclase, `t2_secciones.ipynb`). Son 59.184 fragmentos y 7 secciones (Hechos, Prueba, Fondo, Reparaciones, Excepciones preliminares, Puntos resolutivos y Otra). Se valida con particiones agrupadas por caso.
+2. **Sección de cada fragmento** (multiclase, `t2_secciones.ipynb`). Son 68.093 fragmentos de 424 casos y 7 secciones (Hechos, Prueba, Fondo, Reparaciones, Excepciones preliminares, Puntos resolutivos y Otra). Se valida con particiones agrupadas por caso. El mejor modelo (TF-IDF del texto con regresión logística) alcanza un F1 macro de 0,85, frente a 0,14 de la línea base.
 
 ## Entrega final: temas y modelo final
 
-1. **Temas sin etiquetas** (no supervisado, `t3_temas.ipynb` y `temas/`). Se compararon LDA, NMF, K-means sobre e5 y UMAP + HDBSCAN con métricas que no usan etiquetas (coherencia NPMI, diversidad, estabilidad). Se eligió **NMF con 20 temas** sobre TF-IDF de lemas de Hechos y Fondo. Después, y solo para validar, se compararon los temas con los Cuadernillos de la Corte y con los artículos violados, contra una prueba de permutación. Los nombres de los temas los propuso un LLM y los revisó el equipo, con una prueba de intrusión de palabras.
-2. **Modelo final** (`modelo_final.ipynb` y `sistema/`). Un RAG: búsqueda híbrida (BM25 + e5, Entrega 1) → hasta 8 fragmentos expandidos a sus párrafos numerados → un LLM local (`qwen2.5:14b` en Ollama) redacta solo con esos párrafos y cita `[F2, párr. 127]` → el código comprueba cada cita y quita las que no existen. Tiene filtros por Estado, años, tipo de sentencia, artículo, **sección** (de la Tarea 2) y **tema** (de la Tarea 3), y una página web para explorar los casos de un tema sin escribir consulta. Se evalúa con 120 preguntas y un juez LLM distinto del generador.
+1. **Temas sin etiquetas** (no supervisado, `t3_temas.ipynb` y `temas/`). Se compararon LDA, NMF, K-means sobre e5 y UMAP + HDBSCAN con métricas que no usan etiquetas (coherencia NPMI, diversidad, estabilidad). Se eligió **NMF con 20 temas** sobre TF-IDF de lemas de Hechos y Fondo. Después, y solo para validar, se compararon los temas con los Cuadernillos de la Corte y con los artículos violados, contra una prueba de permutación. Los nombres de los temas los propuso un LLM; los evaluaron el equipo, con una prueba de intrusión de palabras, y un abogado experto.
+   - NMF con 20 temas es el mejor a la vez en coherencia (NPMI 0,291), diversidad (0,96) y estabilidad entre semillas (ARI 0,776). UMAP + HDBSCAN (la receta de BERTopic) deja sin tema cerca del 40 % de los fragmentos.
+   - Sin ver etiquetas, los temas reproducen las agrupaciones de la Corte: el tema de desaparición forzada coincide con su Cuadernillo con un F1 de 0,89 (p = 0,001).
+   - Como filtro, el tema elegido por el usuario sube el nDCG@10 del conjunto C de 0,12 a 0,22; asignado de forma automática empeora la búsqueda, así que el sistema nunca filtra por tema por su cuenta.
+   - Evaluación humana (`temas/revision/`): los 2 integrantes encuentran la intrusa en el 90 % de los ítems (kappa de Fleiss 0,75). Un abogado que trabaja con el sistema interamericano calificó los nombres: 1,20 sobre 2, con 6 adecuados, 12 parciales y 2 que no describen el tema.
+2. **Modelo final** (`modelo_final.ipynb` y `sistema/`). Un RAG: búsqueda híbrida (BM25 + e5, Entrega 1) → hasta 8 fragmentos expandidos a sus párrafos numerados → un LLM local (`qwen2.5:14b` en Ollama) redacta solo con esos párrafos y cita `[F2, párr. 127]` → el código comprueba cada cita y quita las que no existen. Tiene filtros por Estado, años, tipo de sentencia, artículo, **sección** (de la Tarea 2) y **tema** (de la Tarea 3), y una página web para explorar los casos de un tema sin escribir consulta. Se evalúa con 120 preguntas y un juez LLM distinto del generador (`gemma2:9b`). En las 80 de prueba, ninguna cita apunta a un párrafo ausente, la fidelidad es 0,70, la exactitud de las citas al párrafo es 0,51 y el sistema declina 10 de las 13 preguntas sin respuesta en el corpus. El juez se comparó con una revisión de 40 citas hecha por otro LLM (Claude), no por una persona: acuerdo binario 0,72, kappa 0,38 (`sistema/evaluacion/revision/`).
 
 | Componente | Tipo de aprendizaje |
 |---|---|
 | BM25, TF-IDF | sin entrenamiento (estadística del corpus) |
 | e5-base (embeddings) | modelo preentrenado, sin ajuste |
-| Sección de cada fragmento (Tarea 2) | supervisado |
+| Sección de cada fragmento (Tarea 2) | supervisado; en el RAG el filtro usa la sección del título o la etiqueta de referencia revisada, no la predicción |
 | Artículos violados (Tarea 1) | supervisado; en el RAG el filtro usa los artículos declarados en la sentencia |
 | Temas (Tarea 3) | **no supervisado** (NMF) |
 | Generador y juez | LLM preentrenados, sin ajuste |
@@ -80,7 +84,7 @@ sistema/                     el RAG: recuperador, contexto, generador, citas, AP
 DATOS.md                     qué datos hay, qué script los genera y cómo comprobar la copia (datos_inventario.csv)
 clasificacion/               base común de la Entrega 2: conjuntos, particiones fijas, métricas y documentación
 evaluacion/                  consultas y juicios de relevancia (conjuntos B y C) y extractor de los Cuadernillos
-articulo/                    artículo de la Entrega 1 (Articulo.pdf) y de la Entrega 2 (Articulo_entrega2.docx)
+articulo/                    artículos de la Entrega 1 (Articulo.pdf), la Entrega 2 (Articulo_entrega2.docx) y la entrega final (Articulo_final.docx y .pdf)
 requirements.txt             versiones de las librerías
 ```
 
@@ -97,7 +101,7 @@ Los datos no están en git, porque son pesados y se regeneran con los notebooks.
 | `procesado/evaluacion/` | tablas de la evaluación de la recuperación y consultas del conjunto A | `proyecto_corregido.ipynb` |
 | `procesado/figuras/` | figuras de los notebooks | todos los notebooks |
 | `procesado/clasificacion/` | `articulos.parquet`, `secciones.parquet`, `secciones_sin_etiqueta.parquet` y `resultados/` | `clasificacion/construir_conjuntos.py` y los notebooks de la Entrega 2 |
-| `procesado/temas/` | modelo NMF, temas de cada fragmento y de cada caso, fichas de los temas | `temas/` |
+| `procesado/temas/` | modelo NMF, temas de cada fragmento y de cada caso, fichas de los temas y clave de la prueba de intrusión | `temas/` |
 | `procesado/rag/` | sección de cada fragmento para el filtro y registros, juicios y métricas de la evaluación del RAG | `sistema/` |
 | `cuadernillos/` | PDF de los cinco Cuadernillos de Jurisprudencia | descarga manual |
 
@@ -107,7 +111,15 @@ Los datos no están en git, porque son pesados y se regeneran con los notebooks.
 2. Definir `CORTEIDH_BASE` con la carpeta que contiene `procesado/` (en Colab, la carpeta del proyecto en Drive).
 3. **Entrega 1.** Si `casos/` está vacía, poner `DESCARGAR = True` en la celda de configuración; la descarga toma unos 80 minutos. Ejecutar `proyecto_corregido.ipynb` completo: toma alrededor de una hora con GPU, la mayor parte en las ablaciones.
 4. **Entrega 2.** Si no se tienen los archivos de `procesado/clasificacion/`, generarlos con `python clasificacion/construir_conjuntos.py` (un par de minutos) y verificarlos con `python clasificacion/pruebas_comun.py`. Luego ejecutar `t1_articulos.ipynb` y `t2_secciones.ipynb`.
-5. **Tarea 3.** `python temas/comparar_temas.py`, `python temas/ajustar_final.py`, `python temas/evaluar_filtro.py`, `python temas/validar_robustez.py` y luego `t3_temas.ipynb`.
+5. **Tarea 3** (CPU, unos 20 minutos; los embeddings sin cabecera de la Tarea 2 necesitan GPU):
+   ```
+   python temas/comparar_temas.py   > procesado/temas/comparar_temas.log 2>&1
+   python temas/ajustar_final.py    > procesado/temas/ajustar_final.log 2>&1
+   python temas/evaluar_filtro.py   > procesado/temas/evaluar_filtro.log 2>&1
+   python temas/validar_robustez.py > procesado/temas/validar_robustez.log 2>&1
+   python temas/revision_humana.py puntuar      # con las hojas de los evaluadores en temas/revision/
+   ```
+   Luego ejecutar `t3_temas.ipynb`, que lee las tablas y hace las figuras. La salida va a un archivo y no a una tubería: los procesos de `joblib` la dejan abierta.
 6. **Modelo final.** Instalar [Ollama](https://ollama.com) y `ollama pull qwen2.5:14b` (generador) y `ollama pull gemma2:9b` (juez). Luego:
    - página web: `python -m uvicorn sistema.api:app --port 8000` y abrir `http://localhost:8000`;
    - línea de comandos: `python -m sistema "¿Qué ha dicho la Corte sobre el plazo razonable?" --tema 17`;

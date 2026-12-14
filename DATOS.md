@@ -54,3 +54,15 @@ copia de los datos y no se regeneran sin una clave de API.
 - `casos/` y `corpus/`: se regeneran con el paso 1 desde el sitio de la Corte IDH.
 - `procesado/rag/embeddings_e5_large/`: experimento con un modelo de embeddings más grande que no mejoró la
   recuperación y se descartó.
+
+## Reproducibilidad
+
+- **NMF con 20 temas se reproduce exactamente entre equipos.** Se repitió la Tarea 3 en un segundo equipo, con los
+  embeddings de la Tarea 2 recalculados: el modelo elegido dio las mismas palabras clave, coherencia, estabilidad,
+  temas por caso y validación externa, y el filtro por tema solo cambió en el cuarto decimal.
+- **Las alternativas no son deterministas entre equipos.** LDA, K-means y UMAP + HDBSCAN dependen del cálculo en
+  paralelo y de pequeñas diferencias numéricas en los embeddings; UMAP + HDBSCAN con tamaño mínimo de 250 pasó de 35
+  temas a 2. Las cifras del artículo son las de esta copia de los datos: para reproducirlas, usar estos `etiquetas_*.npy`
+  en vez de regenerarlos.
+- **Lo que no se regenera sin un LLM:** las respuestas de DeepSeek (secciones `Otras`, nombres de los temas, preguntas
+  de evaluación) y las respuestas y juicios del RAG (`qwen2.5:14b` y `gemma2:9b` en Ollama, con una GPU de 12 GB).
