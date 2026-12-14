@@ -6,9 +6,9 @@ Este repositorio solo lleva lo que pide la profesora para cada entrega.
 
 - **Entrega 1** (`main`, etiqueta `entrega-1`): recuperación. Todo en `proyecto_corregido.ipynb`.
 - **Entrega 2** (`entrega-2`, rama de trabajo actual): clasificación. Tarea 1 (artículos violados) y Tarea 2
-  (sección de cada chunk, 7 clases) con sus notebooks ejecutados; el artículo está en `articulo/Articulo_entrega2.docx`.
+  (sección de cada chunk, 7 clases) con sus notebooks ejecutados; el artículo está en `articulo/entregas_anteriores/Articulo_entrega2.docx`.
 - **Entrega final** (`entrega-final`): Tarea 3, temas sin etiquetas (`temas/`, `t3_temas.ipynb`, NMF con 20 temas), y el
-  modelo final: el RAG en `sistema/` y `modelo_final.ipynb`. Reparto entre los dos integrantes en `REPARTO_ENTREGA_FINAL.md`.
+  modelo final: el RAG en `sistema/` y `modelo_final.ipynb`. El artículo final está en `articulo/Articulo_final.pdf`.
 
 Antes de tocar nada, lea este archivo y, si la tarea es de la Entrega 2, `clasificacion/README.md` (el contrato común:
 conjuntos, particiones y métricas).
@@ -21,7 +21,7 @@ conjuntos, particiones y métricas).
 | `CAMBIOS.md` | Decisiones y cifras de la Entrega 1. Fuente de verdad de los números |
 | `clasificacion/` | Entrega 2: `comun.py` (contrato), `construir_conjuntos.py`, particiones fijas, `secciones_romanas.py` (etiquetas de referencia de «Sin sección»), documentos `t1_*.md` y `t2_*.md` |
 | `t1_articulos.ipynb`, `t2_secciones.ipynb` | Notebooks de las Tareas 1 y 2 |
-| `articulo/` | Artículos de la Entrega 1 (`Articulo.pdf`, `Articulo_actualizado.*`) y de la Entrega 2 (`Articulo_entrega2.docx`) |
+| `articulo/` | Artículo final (`Articulo_final.docx` y `.pdf`); los de la Entrega 1 y 2 en `entregas_anteriores/` |
 | `evaluacion/` | Conjuntos B (`consultas_propias`, juicios de LLM) y C (`*_cuadernillos`, juicios de la Corte), extractor de cuadernillos e instrucciones de DeepSeek de la Tarea 2 (`revision/`) |
 | `temas/` | Tarea 3: comparación de modelos de temas, modelo final NMF, `explorar.py` (temas y casos por tema), validación y revisión humana |
 | `sistema/` | Modelo final (RAG): `recuperador.py` (buscar() del notebook por celdas + filtro `tema`), `contexto.py`, `generador.py` (Ollama), `citas.py`, `responder.py`, `api.py` + `web/` (página), `evaluacion/` (preguntas, juez, métricas) |

@@ -84,13 +84,13 @@ sistema/                     el RAG: recuperador, contexto, generador, citas, AP
 DATOS.md                     qué datos hay, qué script los genera y cómo comprobar la copia (datos_inventario.csv)
 clasificacion/               base común de la Entrega 2: conjuntos, particiones fijas, métricas y documentación
 evaluacion/                  consultas y juicios de relevancia (conjuntos B y C) y extractor de los Cuadernillos
-articulo/                    artículos de la Entrega 1 (Articulo.pdf), la Entrega 2 (Articulo_entrega2.docx) y la entrega final (Articulo_final.docx y .pdf)
+articulo/                    artículo de la entrega final (Articulo_final.pdf y .docx); los de las Entregas 1 y 2, en entregas_anteriores/
 requirements.txt             versiones de las librerías
 ```
 
 ## Datos
 
-Los datos no están en git, porque son pesados y se regeneran con los notebooks. El equipo los comparte en la carpeta de Drive del proyecto. El detalle, con tamaños y sumas SHA-256, está en [`DATOS.md`](DATOS.md):
+Los datos no están en git, porque son pesados y se regeneran con los notebooks. Están en esta carpeta de Drive: https://drive.google.com/drive/folders/1TCqm3_omfqd0D1a7YMbBhkJKx6UzGe8d. El detalle, con tamaños y sumas SHA-256, está en [`DATOS.md`](DATOS.md):
 
 | Carpeta o archivo | Contenido | Lo genera |
 |---|---|---|
