@@ -286,7 +286,7 @@ def etiquetas_articulos():
     return a.set_index("caso_id")[[c for c in a.columns if c.startswith("art_")]]
 
 
-# Subtemas del conjunto C mal extraídos (ver CLAUDE.md, tropiezos): fuera de toda evaluación nueva.
+# Subtemas del conjunto C mal extraídos: fuera de toda evaluación nueva.
 C_EXCLUIDOS = {"C019", "C020", "C021", "C033", "C034"}
 
 

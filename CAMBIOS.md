@@ -541,7 +541,10 @@ Al leer los errores del clasificador de la Tarea 1 apareció un fallo de la rege
 4. **Conjunto C:** solo hace falta si se añaden cuadernillos. Poner los PDF en `cuadernillos/` y ejecutar `python evaluacion/extraer_cuadernillos.py cuadernillos procesado/corpus_limpio.parquet`, que regenera los dos CSV de `evaluacion/`. Después volver a ejecutar el punto 4.
 5. **Artículo:** si se vuelve a ejecutar con otros datos, revisar las cifras de `articulo/entregas_anteriores/Articulo_actualizado.docx` (sección 7).
 
-## Pendiente (fase 6)
+## Lo que quedó pendiente al cerrar la Entrega 1
+
+Lista histórica. Los temas se hicieron en la entrega final (`temas/`, `t3_temas.ipynb`) y el artículo final está en `articulo/Articulo_final.pdf`.
+
 - Revisar los juicios de `evaluacion/qrels_consultas_propias.csv` (hechos por un modelo de lenguaje).
 - Opcional: más cuadernillos para el conjunto C (basta ponerlos en `cuadernillos/` y volver a correr el extractor, sección 9.5).
 - Opcional de la fase 3: temas (BERTopic o LSA) y comparar e5 con bge-m3.

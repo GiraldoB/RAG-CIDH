@@ -60,7 +60,7 @@ def seleccionar(preguntas, particion_df, particion, limite=None):
 
 
 def comprobar_juez(modelo_juez, modelo_generador):
-    """El juez no es el generador, ni DeepSeek (que redactó las preguntas); CLAUDE.md, «Sin fugas»."""
+    """El juez no es el generador, ni DeepSeek (que redactó las preguntas): así el juez no evalúa su propio texto."""
     if not modelo_juez:
         return "falta RAG_JUEZ_MODELO"
     if modelo_juez == modelo_generador:
